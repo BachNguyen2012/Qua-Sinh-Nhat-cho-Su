@@ -44,8 +44,29 @@ button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #c54e9130}
 @media(max-width:600px){.book,.page{min-height:650px}.page{padding:30px 22px}.nav{margin-top:14px}.nav button{padding:10px 13px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
-/* Nút bật/tắt nhạc góc trên phải */
-.music-btn{position:fixed;top:14px;right:14px;z-index:30;padding:9px 15px;font-size:.78rem;color:#a83d78;background:rgba(255,248,252,.92);border:1px solid #f2b7d5;box-shadow:0 6px 18px #a83d781c;backdrop-filter:blur(10px)}
+/* Nút bật/tắt nhạc trong suốt mờ nhẹ, vẫn dễ nhìn và bấm */
+.music-btn{
+  position:fixed;
+  top:14px;
+  right:14px;
+  z-index:30;
+  padding:8px 14px;
+  font-size:.76rem;
+  color:rgba(168,61,120,.88);
+  background:rgba(255,248,252,.36);
+  border:1px solid rgba(242,183,213,.58);
+  box-shadow:0 4px 14px rgba(168,61,120,.08);
+  backdrop-filter:blur(8px);
+  opacity:.72;
+  transition:opacity .22s ease,background .22s ease,border-color .22s ease,transform .2s ease,box-shadow .2s ease
+}
+.music-btn:hover,.music-btn:focus-visible{
+  opacity:1;
+  color:#962f69;
+  background:rgba(255,248,252,.78);
+  border-color:rgba(242,183,213,.92);
+  box-shadow:0 6px 18px rgba(168,61,120,.16)
+}
 
 /* ==========================================================================
    [CSS - ĐẾM NGƯỢC MỞ MÀN]
