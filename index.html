@@ -161,7 +161,7 @@ body{min-height:100svh;padding:clamp(10px,2.5vh,24px) 12px;align-items:center}
 </style>
 </head>
 <body>
-<!-- [NHẠC NỀN] Đặt file nhac.mp3 cùng thư mục với file HTML trên GitHub -->
+<!-- [NHẠC NỀN] Đặt file nhạc cùng thư mục với file HTML trên GitHub -->
 <audio id="bgm" src="thich-qua-rui-na_QBT0ZwxQ.mp3" loop preload="auto"></audio>
 <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Bật nhạc</button>
 
@@ -233,15 +233,39 @@ body{min-height:100svh;padding:clamp(10px,2.5vh,24px) 12px;align-items:center}
 /* ==================== [JS - NHẠC NỀN] ==================== */
 const bgm=document.getElementById('bgm'), musicBtn=document.getElementById('musicBtn');
 bgm.volume=0.65;
+let audioBroken=false;
+
 function updateMusicBtn(){
+  if(audioBroken){
+    musicBtn.textContent='⚠️ Lỗi file nhạc';
+    return;
+  }
   musicBtn.textContent=bgm.paused?'🎵 Bật nhạc':'🔊 Đang phát nhạc';
 }
+
+bgm.addEventListener('error',()=>{
+  audioBroken=true;
+  updateMusicBtn();
+});
+bgm.addEventListener('canplay',()=>{
+  audioBroken=false;
+  updateMusicBtn();
+});
+bgm.addEventListener('play',updateMusicBtn);
+bgm.addEventListener('pause',updateMusicBtn);
+
 function playMusic(){
+  if(audioBroken) return;
   if(bgm.paused){
     bgm.play().then(updateMusicBtn).catch(()=>{});
   }
 }
+
 function toggleMusic(){
+  if(audioBroken){
+    bgm.load();
+    return;
+  }
   if(bgm.paused){
     bgm.play().then(updateMusicBtn).catch(()=>{});
   }else{
@@ -249,10 +273,15 @@ function toggleMusic(){
     updateMusicBtn();
   }
 }
-document.addEventListener('pointerdown',function firstTap(){
+
+function handleFirstTap(){
+  if(!bgm.paused){
+    document.removeEventListener('pointerdown',handleFirstTap);
+    return;
+  }
   playMusic();
-  document.removeEventListener('pointerdown',firstTap);
-},{once:true});
+}
+document.addEventListener('pointerdown',handleFirstTap);
 
 /* ==================== [JS CHUNG - CHUYỂN TRANG] ==================== */
 let current=0;
